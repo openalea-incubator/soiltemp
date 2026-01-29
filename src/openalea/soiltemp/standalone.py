@@ -96,19 +96,19 @@ class Treatment:
                                                         water_content=water_content, 
                                                         LAI=lai)
         wm = self.weather_metadata
-        metainfo = wm[wm.WST_ID==weather_station]
-        mymetainfo = metainfo.iloc[0]
-        XLAT = mymetainfo.XLAT
-        TAMP = mymetainfo.TAMP
-        TAV = mymetainfo.TAV
+        wmetainfo = wm[wm.WST_ID==weather_station]
+        weather_metainfo = wmetainfo.iloc[0]
+        XLAT = weather_metainfo.XLAT
+        TAMP = weather_metainfo.TAMP
+        TAV = weather_metainfo.TAV
 
         sm = self.soil_metadata
-        metainfo = sm[sm.SOIL_ID==soil]
-        mymetainfo = metainfo.iloc[0]
-        albedo = mymetainfo.SALB
-        nb_layers = mymetainfo.NLAYR
-        soil_depth = mymetainfo.SLDP
-        bulk_density = mymetainfo.SABDM
+        smetainfo = sm[sm.SOIL_ID==soil]
+        soil_metainfo = smetainfo.iloc[0]
+        albedo = soil_metainfo.SALB
+        nb_layers = soil_metainfo.NLAYR
+        soil_depth = soil_metainfo.SLDP
+        bulk_density = soil_metainfo.SABDM
 
 
         return OneTreatment(self, weather, my_soil, AWC, LAI, XLAT, TAMP, TAV,
@@ -179,10 +179,9 @@ def read_soil_layers():
     #soil.THICK *= 10
     #soil.SVSE *= 10**6
 
-    # TODO
     soil['SLROCK'] = 0.
-    soil['SLSAND'] = 15.
-    soil['SLSILT'] = 35.
+    #soil['SLSAND'] = 15.
+    #soil['SLSILT'] = 35.
 
     return soil
 

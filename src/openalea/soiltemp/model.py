@@ -43,7 +43,9 @@ class APSIM_Campbell(Model):
         # Parameters not in the config
         CONSTANT_TEMPdepth:float = 10000.0
         airPressure:float = 1010.0
-        canopyHeight:float = 0.057
+        #canopyHeight:float = 0.057
+        canopyHeight:float = 0.0
+
         instrumentHeight: float = 1.2
         #ES = 0.0
         boundaryLayerConductanceSource:str = 'calc'
@@ -55,7 +57,8 @@ class APSIM_Campbell(Model):
         SURFACEnode = 1
         TOPSOILnode = 2
         NUM_PHANTOM_NODES = 5
-        soilRoughnessHeight = 0.057
+        #soilRoughnessHeight = 0.057
+        soilRoughnessHeight = 0.0
         pom:float = 1.3
         
         # New variables
@@ -86,11 +89,12 @@ class APSIM_Campbell(Model):
         soil.SVSE *= 10**6
 
         soilId = c.soil_id
-        soil['SLROCK'] = 0.
+        #soil['SLROCK'] = 0.
 
+        '''
         if(soilId == "SICL"):
-            sand = 15.0
-            silt = 35.
+            sand = 5.0
+            silt = 45.
         elif (soilId == "SILO"):
             sand = 30.0
             silt = 60.0
@@ -98,11 +102,11 @@ class APSIM_Campbell(Model):
             sand = 60.0
             silt = 30.0
         elif (soilId == "SAND"):
-            sand = 85.0
-            silt = 10.0
-
-        soil['SLSAND'] = sand
-        soil['SLSILT'] = silt
+            sand = 90.0
+            silt = 5.0
+        '''
+        soil['SLSAND'] = soil['SLSND']
+        soil['SLSILT'] = soil['SLSIL'] 
 
         def to_array(l):
             """ Convert a list to an array, or return the array if already one """
@@ -152,7 +156,7 @@ class APSIM_Campbell(Model):
             organic_Carbon=SLCARB,
             waterBalance_SW=SW,
 
-            waterBalance_Eos=wi.EOAD,# Daily Potential Evapotranspiration
+            waterBalance_Eos=wi.ESP,# Daily Potential Evapotranspiration # Change from EOAD to ESP
             waterBalance_Eo=wi.EOAD, 
             waterBalance_Es=wi.ES, # REPLACE ES = 0 by the weather value
             waterBalance_Salb=c.albedo,
@@ -307,7 +311,7 @@ class APSIM_Campbell(Model):
                 physical_ParticleSizeClay=CLAY,
                 organic_Carbon=SLOC,
                 waterBalance_SW=SW,
-                waterBalance_Eos=wi.EOAD,# Daily Potential Evapotranspiration
+                waterBalance_Eos=wi.ESP,# Daily Potential Evapotranspiration : from EOAD to ESP
                 waterBalance_Eo=wi.EOAD, 
                 waterBalance_Es=wi.ES, # REPPLACE ES = 0 by the weather value
                 waterBalance_Salb=c.albedo,
@@ -432,6 +436,7 @@ class PyCampbell(Model):
         soilId = c.soil_id
         soil['SLROCK'] = 0.
 
+        '''        
         if(soilId == "SICL"):
             sand = 15.0;
             silt = 35.0;
@@ -444,9 +449,9 @@ class PyCampbell(Model):
         elif (soilId == "SAND"):
             sand = 85.0;
             silt = 10.0;
-
-        soil['SLSAND'] = sand
-        soil['SLSILT'] = silt
+        '''
+        soil['SLSAND'] = soil['SLSND']
+        soil['SLSILT'] = soil['SLSIL'] 
 
 
         SLLT = soil.SLLT.tolist()
