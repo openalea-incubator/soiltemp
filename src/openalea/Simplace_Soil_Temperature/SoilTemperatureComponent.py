@@ -5,8 +5,8 @@ from math import *
 from typing import *
 from datetime import datetime
 
-from Simplace_Soil_Temperature.snowcovercalculator import model_snowcovercalculator, init_snowcovercalculator
-from Simplace_Soil_Temperature.stmpsimcalculator import model_stmpsimcalculator, init_stmpsimcalculator
+from .snowcovercalculator import model_snowcovercalculator, init_snowcovercalculator
+from .stmpsimcalculator import model_stmpsimcalculator, init_stmpsimcalculator
 
 #%%CyML Model Begin%%
 def model_soiltemperature(cCarbonContent:float,

@@ -180,8 +180,8 @@ def read_soil_layers():
     #soil.SVSE *= 10**6
 
     soil['SLROCK'] = 0.
-    #soil['SLSAND'] = 15.
-    #soil['SLSILT'] = 35.
+    soil['SLSAND'] = soil['SLSND']
+    soil['SLSILT'] = soil['SLSIL']
 
     return soil
 

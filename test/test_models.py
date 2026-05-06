@@ -95,7 +95,7 @@ def run_campbell(nb_steps=10):
     mods = model.Model.models()
     config = my_config()
 
-    my_model = mods['PyCampbell']()
+    my_model = mods['APSIM_Campbell']()
     res = my_model.run(config=config, nb_steps=nb_steps)
     return res
 
