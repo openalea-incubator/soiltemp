@@ -86,8 +86,9 @@ class APSIM_Campbell(Model):
         soil.SVSE *= 10**6
 
         soilId = c.soil_id
-        soil['SLROCK'] = 0.
+        #soil['SLROCK'] = 0.
 
+        '''
         if(soilId == "SICL"):
             sand = 15.0
             silt = 35.
@@ -98,11 +99,12 @@ class APSIM_Campbell(Model):
             sand = 60.0
             silt = 30.0
         elif (soilId == "SAND"):
-            sand = 85.0
-            silt = 10.0
+            sand = 90.0
+            silt = 5.0
+        '''
+        soil['SLSAND'] = soil['SLSND']
+        soil['SLSILT'] = soil['SLSIL'] 
 
-        soil['SLSAND'] = sand
-        soil['SLSILT'] = silt
 
         def to_array(l):
             """ Convert a list to an array, or return the array if already one """
@@ -152,7 +154,7 @@ class APSIM_Campbell(Model):
             organic_Carbon=SLCARB,
             waterBalance_SW=SW,
 
-            waterBalance_Eos=wi.EOAD,# Daily Potential Evapotranspiration
+            waterBalance_Eos=wi.ESP,# Daily Potential Evapotranspiration # Change from EOAD to ESP
             waterBalance_Eo=wi.EOAD, 
             waterBalance_Es=ES, # TODO
             waterBalance_Salb=c.albedo,
@@ -197,7 +199,7 @@ class APSIM_Campbell(Model):
             SALB=c.albedo,
             SRAD=wi.SRAD, #
             ESP=wi.ESP, #
-            ES=ES, 
+            ES=wi.ES, 
             EOAD=wi.EOAD, #
             instrumentHeight=instrumentHeight, 
             # soil
@@ -307,9 +309,9 @@ class APSIM_Campbell(Model):
                 physical_ParticleSizeClay=CLAY,
                 organic_Carbon=SLOC,
                 waterBalance_SW=SW,
-                waterBalance_Eos=wi.EOAD,# Daily Potential Evapotranspiration
+                waterBalance_Eos=wi.ESP,# Daily Potential Evapotranspiration : from EOAD to ESP
                 waterBalance_Eo=wi.EOAD, 
-                waterBalance_Es=ES, # TODO
+                waterBalance_Es=wi.ES, # REPPLACE ES = 0 by the weather value
                 waterBalance_Salb=c.albedo,
                 InitialValues=InitialValues,
                 pInitialValues=None,
